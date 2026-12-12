@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WORDSCAPE — Vocabulary Quiz</title>
+<style>
+:root{--ink:#202b2b;--muted:#697574;--cream:#f7f5ef;--paper:#fffefa;--green:#315c50;--mint:#dce9df;--orange:#e6a45c;--line:#e7e4da}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,Helvetica,sans-serif;min-height:100vh}
+.wrap{max-width:850px;margin:auto;padding:28px 18px 48px}
+.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
+.brand{font-size:14px;letter-spacing:3px;font-weight:800;color:var(--green)}.tag{font-size:12px;color:var(--muted)}
+.hero{background:var(--green);color:white;border-radius:24px;padding:34px 30px;position:relative;overflow:hidden}
+.hero:after{content:"W";position:absolute;font-family:Georgia,serif;font-size:220px;right:12px;top:-65px;color:#ffffff12}
+.eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;color:#d8e6dd;font-weight:bold}
+h1{font-family:Georgia,serif;font-size:clamp(38px,8vw,62px);font-weight:normal;line-height:1;margin:12px 0}
+.hero p{color:#e1ebe4;max-width:470px;line-height:1.6;margin-bottom:0}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:20px;box-shadow:0 10px 30px #25352b0a}
+h2{font-family:Georgia,serif;font-size:27px;font-weight:normal;margin:0 0 8px}
+.desc{color:var(--muted);font-size:14px;line-height:1.55;margin:0 0 20px}
+label{font-size:13px;font-weight:bold;display:block;margin:16px 0 8px}
+select{width:100%;padding:14px;border:1px solid var(--line);border-radius:12px;background:#fffefa;color:var(--ink);font-size:15px}
+button{border:0;border-radius:12px;padding:14px 20px;font-weight:bold;font-size:14px;cursor:pointer;transition:.2s}
+.primary{background:var(--green);color:white;width:100%;margin-top:20px}.primary:hover{background:#24483e;transform:translateY(-1px)}
+.secondary{background:var(--mint);color:var(--green)}.options{display:grid;gap:10px;margin-top:22px}
+.option{background:white;border:1px solid var(--line);text-align:left;color:var(--ink);padding:16px;border-radius:13px;font-weight:normal}
+.option:hover{border-color:var(--green);background:#f4f8f3}.option.correct{border-color:#39815d;background:#e7f3e9}.option.wrong{border-color:#c66c58;background:#fff0eb}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:12px}
+.track{height:7px;background:#eeeae0;border-radius:20px;overflow:hidden;margin-bottom:25px}.fill{height:100%;background:var(--orange);width:0;transition:width .25s}
+.question{font-family:Georgia,serif;font-size:clamp(25px,5vw,34px);line-height:1.25;margin:10px 0 6px}
+.translation{color:var(--muted);font-size:14px}
+.feedback{margin-top:15px;padding:13px 15px;border-radius:12px;font-size:14px;line-height:1.5;display:none}
+.feedback.show{display:block}.feedback.good{background:#e7f3e9;color:#28563d}.feedback.bad{background:#fff0eb;color:#8a4032}
+.row{display:flex;gap:10px;margin-top:18px}.row button{flex:1}
+.score{font-family:Georgia,serif;font-size:64px;color:var(--green);margin:8px 0}
+.hidden{display:none!important}.chapter-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+.chapter{background:#f6f5ef;padding:13px;border-radius:12px;font-size:13px}.chapter b{display:block;color:var(--green);margin-bottom:4px}
+.footer{text-align:center;color:#89918d;font-size:11px;margin-top:22px;letter-spacing:.5px}
+@media(max-width:520px){.hero{padding:27px 22px}.panel{padding:21px}.top{margin-bottom:18px}.chapter-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand">WORDSCAPE</div><div class="tag">EXPLORING PLACES, EXPANDING WORDS</div></div>
+  <section class="hero">
+    <div class="eyebrow">English vocabulary challenge</div>
+    <h1>Learn words.<br>Explore more.</h1>
+    <p>Uji pemahaman kosakata bahasa Inggris dari delapan tema tempat dan aktivitas. Pilih bab, jawab pertanyaan, lalu lihat hasilmu.</p>
+  </section>
+
+  <section id="start" class="panel">
+    <h2>Ready to explore?</h2>
+    <p class="desc">Kuis pilihan ganda dengan 20 pertanyaan acak. Pilih satu bab atau gabungkan seluruh materi.</p>
+    <label for="chapter">Pilih materi</label>
+    <select id="chapter">
+      <option value="all">Semua bab (1–8)</option>
+      <option value="1">1. Cafe and Coffee Shop</option>
+      <option value="2">2. Library and Reading Space</option>
+      <option value="3">3. Coworking Space and Study Area</option>
+      <option value="4">4. Entertainment and Game Center</option>
+      <option value="5">5. Culinary and Street Food</option>
+      <option value="6">6. Parks and Outdoor Spaces</option>
+      <option value="7">7. Tourism and Recreation Places</option>
+      <option value="8">8. Sports and Hobby Centers</option>
+    </select>
+    <button class="primary" onclick="startQuiz()">START QUIZ&nbsp; →</button>
+    <div class="chapter-grid">
+      <div class="chapter"><b>01 — Cafe</b>Coffee, menu &amp; ordering</div>
+      <div class="chapter"><b>02 — Library</b>Books &amp; reading</div>
+      <div class="chapter"><b>03 — Coworking</b>Study &amp; work</div>
+      <div class="chapter"><b>04 — Entertainment</b>Games &amp; fun</div>
+      <div class="chapter"><b>05 — Culinary</b>Food &amp; taste</div>
+      <div class="chapter"><b>06 — Parks</b>Nature &amp; outdoors</div>
+      <div class="chapter"><b>07 — Tourism</b>Travel &amp; recreation</div>
+      <div class="chapter"><b>08 — Sports</b>Sports &amp; hobbies</div>
+    </div>
+  </section>
+
+  <section id="quiz" class="panel hidden">
+    <div class="meta"><span id="chapterName">WORDSCAPE QUIZ</span><span id="counter">1 / 20</span></div>
+    <div class="track"><div id="progress" class="fill"></div></div>
+    <div class="eyebrow" style="color:#9a794e">Choose the correct meaning</div>
+    <div id="word" class="question"></div>
+    <div class="translation">Apa arti kosakata tersebut dalam bahasa Indonesia?</div>
+    <div id="options" class="options"></div>
+    <div id="feedback" class="feedback"></div>
+    <div class="row"><button id="next" class="primary hidden" onclick="nextQuestion()">NEXT QUESTION →</button></div>
+  </section>
+
+  <section id="result" class="panel hidden">
+    <div class="eyebrow" style="color:#9a794e">YOUR RESULT</div>
+    <h2>Quiz completed!</h2>
+    <div id="score" class="score">0/20</div>
+    <p id="resultText" class="desc"></p>
+    <button class="primary" onclick="restart()">TRY AGAIN ↻</button>
+    <button class="secondary" style="width:100%;margin-top:10px" onclick="backHome()">BACK TO HOME</button>
+  </section>
+  <div class="footer">WORDSCAPE • VOCABULARY LEARNING EXPERIENCE</div>
+</div>
+<script>
+const chapters = {
+1:{name:"Cafe and Coffee Shop",words:[["espresso","kopi pekat dari mesin"],["latte","kopi dengan susu"],["barista","pembuat kopi di kafe"],["menu","daftar makanan dan minuman"],["order","memesan; pesanan"],["takeaway","dibawa pulang"],["pastry","kue pastri"],["receipt","struk pembayaran"],["refill","isi ulang"],["cashier","kasir"],["table","meja"],["sugar","gula"]]},
+2:{name:"Library and Reading Space",words:[["borrow","meminjam"],["return","mengembalikan"],["shelf","rak"],["librarian","pustakawan"],["novel","novel"],["reference","rujukan"],["bookmark","pembatas buku"],["catalog","katalog"],["author","penulis"],["quiet","tenang; sunyi"],["due date","batas waktu pengembalian"],["library card","kartu perpustakaan"]]},
+3:{name:"Coworking Space and Study Area",words:[["desk","meja kerja"],["laptop","laptop"],["notebook","buku catatan"],["stationery","alat tulis"],["meeting","pertemuan; rapat"],["discussion","diskusi"],["deadline","tenggat waktu"],["Wi-Fi","jaringan internet nirkabel"],["charger","pengisi daya"],["whiteboard","papan tulis putih"],["schedule","jadwal"],["project","proyek"]]},
+4:{name:"Entertainment and Game Center",words:[["arcade","tempat permainan koin"],["token","koin permainan"],["player","pemain"],["score","skor; nilai"],["level","tingkat; level"],["board game","permainan papan"],["dice","dadu"],["ticket","tiket"],["prize","hadiah"],["challenge","tantangan"],["team","tim"],["winner","pemenang"]]},
+5:{name:"Culinary and Street Food",words:[["snack","camilan; jajanan"],["vendor","penjual"],["spicy","pedas"],["sweet","manis"],["savory","gurih"],["crispy","renyah"],["portion","porsi"],["grill","memanggang; panggangan"],["fried","digoreng"],["delicious","lezat"],["ingredients","bahan-bahan"],["local dish","hidangan khas daerah"]]},
+6:{name:"Parks and Outdoor Spaces",words:[["bench","bangku taman"],["path","jalan setapak"],["fountain","air mancur"],["lawn","halaman rumput"],["picnic","piknik"],["jogging","berlari santai"],["bridge","jembatan"],["pond","kolam"],["tree","pohon"],["fresh air","udara segar"],["playground","taman bermain"],["nature","alam"]]},
+7:{name:"Tourism and Recreation Places",words:[["destination","tujuan wisata"],["tourist","wisatawan"],["ticket","tiket masuk"],["guide","pemandu"],["souvenir","oleh-oleh; suvenir"],["luggage","bagasi; barang bawaan"],["itinerary","rencana perjalanan"],["reservation","reservasi"],["passport","paspor"],["sightseeing","berwisata melihat-lihat"],["journey","perjalanan"],["landmark","tempat bersejarah; ikon"]]},
+8:{name:"Sports and Hobby Centers",words:[["gym","pusat kebugaran"],["racket","raket"],["helmet","helm"],["coach","pelatih"],["training","latihan"],["match","pertandingan"],["equipment","peralatan"],["painting","melukis; lukisan"],["craft","kerajinan"],["workshop","bengkel kerja; lokakarya"],["stretching","peregangan"],["tournament","turnamen"]]}
+};
+let questions=[],index=0,score=0,locked=false;
+const $=id=>document.getElementById(id);
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startQuiz(){
+ const val=$("chapter").value;
+ let pool=val==="all"?Object.entries(chapters).flatMap(([c,obj])=>obj.words.map(w=>({word:w[0],meaning:w[1],chapter:+c,name:obj.name}))):chapters[val].words.map(w=>({word:w[0],meaning:w[1],chapter:+val,name:chapters[val].name}));
+ questions=shuffle(pool).slice(0,Math.min(20,pool.length));index=0;score=0;
+ $("start").classList.add("hidden");$("result").classList.add("hidden");$("quiz").classList.remove("hidden");showQuestion();
+}
+function showQuestion(){
+ locked=false;const q=questions[index];
+ $("counter").textContent=`${index+1} / ${questions.length}`;
+ $("progress").style.width=`${index/questions.length*100}%`;
+ $("chapterName").textContent=`CHAPTER ${q.chapter} • ${q.name}`;
+ $("word").textContent=q.word;
+ $("feedback").className="feedback";$("feedback").textContent="";
+ $("next").classList.add("hidden");
+ const all=Object.values(chapters).flatMap(c=>c.words.map(w=>w[1]));
+ const wrong=shuffle([...new Set(all.filter(x=>x!==q.meaning))]).slice(0,3);
+ const choices=shuffle([q.meaning,...wrong]);
+ $("options").innerHTML="";
+ choices.forEach(choice=>{
+  const b=document.createElement("button");b.className="option";b.textContent=choice;b.onclick=()=>answer(b,choice,q);$("options").appendChild(b);
+ });
+}
+function answer(btn,choice,q){
+ if(locked)return;locked=true;
+ const correct=choice===q.meaning;
+ if(correct)score++;
+ [...$("options").children].forEach(b=>{b.disabled=true;if(b.textContent===q.meaning)b.classList.add("correct")});
+ if(!correct)btn.classList.add("wrong");
+ const f=$("feedback");f.className="feedback show "+(correct?"good":"bad");
+ f.textContent=correct?"✓ Benar! Jawabanmu tepat.":`Belum tepat. Jawaban yang benar: ${q.meaning}.`;
+ $("next").textContent=index===questions.length-1?"SEE MY RESULT →":"NEXT QUESTION →";
+ $("next").classList.remove("hidden");
+}
+function nextQuestion(){index++;if(index<questions.length)showQuestion();else showResult()}
+function showResult(){
+ $("quiz").classList.add("hidden");$("result").classList.remove("hidden");
+ $("progress").style.width="100%";$("score").textContent=`${score}/${questions.length}`;
+ const pct=score/questions.length;
+ $("resultText").textContent=pct>=.85?"Excellent! Kamu menguasai banyak kosakata. Pertahankan!":pct>=.6?"Good job! Terus latihan agar semakin lancar.":"Tetap semangat! Coba pelajari kembali kosakata di WORDSCAPE dan ulangi kuisnya.";
+}
+function restart(){startQuiz()}
+function backHome(){$("result").classList.add("hidden");$("start").classList.remove("hidden")}
+</script>
+</body>
+</html>
